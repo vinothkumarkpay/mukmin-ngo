@@ -18,7 +18,8 @@ return [
         'contact' => 'info@mukmin.org',
         'donation' => 'donate@mukmin.org',
     ],
-    'aid_applications_open' => (bool) env('AID_APPLICATIONS_OPEN', false),
+    // Education Aid applications. Set AID_APPLICATIONS_OPEN=false to close the window again.
+    'aid_applications_open' => filter_var(env('AID_APPLICATIONS_OPEN', true), FILTER_VALIDATE_BOOLEAN),
 
     'friends_membership' => [
         // Default for the admin "approval email" toggle until it is changed in the dashboard.
