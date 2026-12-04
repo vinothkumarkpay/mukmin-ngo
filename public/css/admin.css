@@ -697,6 +697,16 @@ a:hover {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
 }
+.reaching-stars-filter-grid {
+    grid-template-columns: minmax(0, 1.7fr) minmax(220px, 0.8fr);
+    align-items: end;
+}
+.reaching-stars-filter-grid .payments-filter-field {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-width: 0;
+}
 .payments-filter-field label {
     display: block;
     margin-bottom: 8px;
@@ -947,13 +957,18 @@ a.admin-page-link:hover {
     .payments-filter-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+    .reaching-stars-filter-grid {
+        grid-template-columns: minmax(0, 1.7fr) minmax(180px, 0.8fr);
+        align-items: end;
+    }
 }
 @media (max-width: 768px) {
     .payments-filter-header {
         flex-direction: column;
         align-items: flex-start;
     }
-    .payments-filter-grid {
+    .payments-filter-grid,
+    .reaching-stars-filter-grid {
         grid-template-columns: 1fr;
     }
     .payments-filter-footer {

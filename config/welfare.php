@@ -145,4 +145,14 @@ return [
         ['icon' => 'cmsms-icon-twitter', 'url' => 'https://x.com/Mukminmy'],
     ],
 
+    'reaching_stars' => [
+        'form_url' => env(
+            'REACHING_STARS_FORM_URL',
+            'https://docs.google.com/forms/d/e/1FAIpQLScr6DaGG5g9Y_sYrIx1n3MYcZwbdXqDPUW7nsz7Gfn44Ufyag/viewform'
+        ),
+        'spreadsheet_id' => env('REACHING_STARS_SHEET_ID'),
+        'service_account_json' => env('GOOGLE_SERVICE_ACCOUNT_JSON'),
+        'service_account_json_base64' => env('GOOGLE_SERVICE_ACCOUNT_JSON_BASE64'),
+    ],
+
 ];

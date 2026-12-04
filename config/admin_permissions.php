@@ -70,6 +70,12 @@ return [
             'permission' => 'sisterhood.view',
             'route' => 'welfare.admin.sisterhood.index',
         ],
+        'panel-reaching-stars' => [
+            'label' => 'Reaching For The Stars',
+            'icon' => 'fa-star',
+            'permission' => 'reaching_stars.view',
+            'route' => 'welfare.admin.reaching-stars.index',
+        ],
         'panel-contact' => [
             'label' => 'Contact Messages',
             'icon' => 'fa-envelope',
@@ -177,6 +183,17 @@ return [
             'label' => 'Manage Sisterhood Collective registrations',
             'group' => 'Sisterhood Collective',
             'description' => 'Edit participant details and payment status.',
+        ],
+
+        'reaching_stars.view' => [
+            'label' => 'View Reaching For The Stars registrations',
+            'group' => 'Reaching For The Stars',
+            'description' => 'View programme registrations downloaded from the Google Form.',
+        ],
+        'reaching_stars.sync' => [
+            'label' => 'Sync Reaching For The Stars registrations',
+            'group' => 'Reaching For The Stars',
+            'description' => 'Connect the Google response sheet and download or upload registrations.',
         ],
 
         'mfls.documents.view' => ['label' => 'View MFLS partner documents', 'group' => 'MFLS Documents'],

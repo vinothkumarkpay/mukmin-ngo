@@ -16,6 +16,7 @@ use App\Http\Controllers\Welfare\FriendsMembershipController;
 use App\Http\Controllers\Welfare\MflsPartnerDocumentController;
 use App\Http\Controllers\Welfare\SisterhoodRegistrationController;
 use App\Http\Controllers\Welfare\AdminSisterhoodRegistrationController;
+use App\Http\Controllers\Welfare\AdminReachingStarsController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -132,6 +133,13 @@ Route::name('welfare.')->group(function () {
         Route::post('/admin/sisterhood/reminder/send', [AdminSisterhoodRegistrationController::class, 'sendReminderToPaid'])->name('admin.sisterhood.reminder.send');
         Route::get('/admin/sisterhood/{registration}/qr', [AdminSisterhoodRegistrationController::class, 'qr'])->name('admin.sisterhood.qr');
         Route::get('/admin/sisterhood/{registration}', [AdminSisterhoodRegistrationController::class, 'show'])->name('admin.sisterhood.show');
+        Route::get('/admin/reaching-stars', [AdminReachingStarsController::class, 'index'])->name('admin.reaching-stars.index');
+        Route::post('/admin/reaching-stars/settings', [AdminReachingStarsController::class, 'updateSettings'])->name('admin.reaching-stars.settings');
+        Route::post('/admin/reaching-stars/sync', [AdminReachingStarsController::class, 'sync'])->name('admin.reaching-stars.sync');
+        Route::post('/admin/reaching-stars/import', [AdminReachingStarsController::class, 'import'])->name('admin.reaching-stars.import');
+        Route::get('/admin/reaching-stars/export', [AdminReachingStarsController::class, 'export'])->name('admin.reaching-stars.export');
+        Route::get('/admin/reaching-stars/{registration}', [AdminReachingStarsController::class, 'show'])->name('admin.reaching-stars.show');
+
         Route::get('/admin/sisterhood/{registration}/edit', [AdminSisterhoodRegistrationController::class, 'edit'])->name('admin.sisterhood.edit');
         Route::put('/admin/sisterhood/{registration}', [AdminSisterhoodRegistrationController::class, 'update'])->name('admin.sisterhood.update');
         Route::get('/admin/submissions/{type}/{id}', [AdminDashboardController::class, 'showSubmission'])->name('admin.submission.detail');
