@@ -794,8 +794,74 @@
                 <aside class="news-sidebar">
                     <div class="news-tab-list" role="tablist" aria-label="Impact Events">
 
+                        <!-- Tab 33 -->
+                        <button class="news-tab-item active" role="tab" aria-selected="true" aria-controls="event-tab-33" id="tab-33" data-index="33">
+                            <span class="news-tab-title">The Sisterhood Collective 2026</span>
+                            <span class="news-tab-date"><i class="fas fa-calendar-alt" aria-hidden="true"></i> 22 November 2026</span>
+                        </button>
+
+                        <!-- Tab 32 -->
+                        <button class="news-tab-item" role="tab" aria-selected="false" aria-controls="event-tab-32" id="tab-32" data-index="32">
+                            <span class="news-tab-title">MUKMIN × DTC: AI for Business</span>
+                            <span class="news-tab-date"><i class="fas fa-calendar-alt" aria-hidden="true"></i> 31 October 2026</span>
+                        </button>
+
+                        <!-- Tab 31 -->
+                        <button class="news-tab-item" role="tab" aria-selected="false" aria-controls="event-tab-31" id="tab-31" data-index="31">
+                            <span class="news-tab-title">MUKMIN's 2nd EXCO Meeting</span>
+                            <span class="news-tab-date"><i class="fas fa-calendar-alt" aria-hidden="true"></i> 17 October 2026</span>
+                        </button>
+
+                        <!-- Tab 30 -->
+                        <button class="news-tab-item" role="tab" aria-selected="false" aria-controls="event-tab-30" id="tab-30" data-index="30">
+                            <span class="news-tab-title">Celebrating Heritage Through Cinema</span>
+                            <span class="news-tab-date"><i class="fas fa-calendar-alt" aria-hidden="true"></i> 27 September 2026</span>
+                        </button>
+
+                        <!-- Tab 29 -->
+                        <button class="news-tab-item" role="tab" aria-selected="false" aria-controls="event-tab-29" id="tab-29" data-index="29">
+                            <span class="news-tab-title">MFLS Scholars Day 2026</span>
+                            <span class="news-tab-date"><i class="fas fa-calendar-alt" aria-hidden="true"></i> 19 September 2026</span>
+                        </button>
+
+                        <!-- Tab 28 -->
+                        <button class="news-tab-item" role="tab" aria-selected="false" aria-controls="event-tab-28" id="tab-28" data-index="28">
+                            <span class="news-tab-title">Maulidur Rasul Procession 1448H/2026</span>
+                            <span class="news-tab-date"><i class="fas fa-calendar-alt" aria-hidden="true"></i> 29 August 2026</span>
+                        </button>
+
+                        <!-- Tab 27 -->
+                        <button class="news-tab-item" role="tab" aria-selected="false" aria-controls="event-tab-27" id="tab-27" data-index="27">
+                            <span class="news-tab-title">MUKMIN Skills</span>
+                            <span class="news-tab-date"><i class="fas fa-calendar-alt" aria-hidden="true"></i> 9 August 2026</span>
+                        </button>
+
+                        <!-- Tab 25 -->
+                        <button class="news-tab-item" role="tab" aria-selected="false" aria-controls="event-tab-25" id="tab-25" data-index="25">
+                            <span class="news-tab-title">Official Launch of IMTF 2030</span>
+                            <span class="news-tab-date"><i class="fas fa-calendar-alt" aria-hidden="true"></i> 24 July 2026</span>
+                        </button>
+
+                        <!-- Tab 26 -->
+                        <button class="news-tab-item" role="tab" aria-selected="false" aria-controls="event-tab-26" id="tab-26" data-index="26">
+                            <span class="news-tab-title">Meet Our First Batch of MFLS Scholars</span>
+                            <span class="news-tab-date"><i class="fas fa-calendar-alt" aria-hidden="true"></i> 24 July 2026</span>
+                        </button>
+
+                        <!-- Tab 23 -->
+                        <button class="news-tab-item" role="tab" aria-selected="false" aria-controls="event-tab-23" id="tab-23" data-index="23">
+                            <span class="news-tab-title">MUKMIN's Northern Affiliates Meeting</span>
+                            <span class="news-tab-date"><i class="fas fa-calendar-alt" aria-hidden="true"></i> 4 July 2026</span>
+                        </button>
+
+                        <!-- Tab 24 -->
+                        <button class="news-tab-item" role="tab" aria-selected="false" aria-controls="event-tab-24" id="tab-24" data-index="24">
+                            <span class="news-tab-title">Bola Lepas Salah @ MUKMIN Football Watch Party</span>
+                            <span class="news-tab-date"><i class="fas fa-calendar-alt" aria-hidden="true"></i> 4 July 2026</span>
+                        </button>
+
                         <!-- Tab 22 -->
-                        <button class="news-tab-item active" role="tab" aria-selected="true" aria-controls="event-tab-22" id="tab-22" data-index="22">
+                        <button class="news-tab-item" role="tab" aria-selected="false" aria-controls="event-tab-22" id="tab-22" data-index="22">
                             <span class="news-tab-title">MUKMIN's 1st EXCO Meeting</span>
                             <span class="news-tab-date"><i class="fas fa-calendar-alt" aria-hidden="true"></i> 19 June 2026</span>
                         </button>
@@ -932,8 +998,321 @@
                 <!-- Right Display Area -->
                 <main class="news-content-display">
 
+                    <!-- Detail 33 (Sisterhood Collective) -->
+                    <article class="news-card-detail active" id="event-tab-33" role="tabpanel" aria-labelledby="tab-33" data-gallery-filter="{{ $newsGallerySlugs[33] ?? '' }}">
+                        <div class="news-detail-image-wrap">
+                            <img src="{{ asset('welfare/img/news/insights/33.jpg') }}" alt="The Sisterhood Collective 2026">
+                        </div>
+                        <div class="news-detail-header">
+                            <div class="news-detail-title-wrap">
+                                <span class="news-detail-accent"></span>
+                                <h4 class="news-detail-title">The Sisterhood Collective 2026</h4>
+                            </div>
+                            <div class="news-detail-meta">
+                                <span><i class="fas fa-calendar-alt" aria-hidden="true"></i> 22 November 2026</span>
+                                <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Asiana Grand Hall Tun Rahah, Ampang, Kuala Lumpur</span>
+                            </div>
+                        </div>
+                        <div class="news-detail-description">
+                            <p>MUKMIN successfully hosted its inaugural Sisterhood Collective 2026 on 22 November 2026 at Asiana Grand Hall, Kuala Lumpur, bringing together more than 200 women for a day of connection, inspiration and empowerment.</p>
+                            <p>Held under the theme “She Leads. Generations Rise.”, the gathering provided a platform for Indian Muslim women to exchange experiences, build meaningful connections and engage in conversations centred on leadership, personal growth, wellbeing and the strength of sisterhood.</p>
+                            <p>The event brought together three distinguished speakers and the dedication of 20 Secretariat members. Proceeds were channelled towards MUKMIN's Back-to-School initiative.</p>
+                            <p>More than an event, Sisterhood Collective reflects MUKMIN's commitment to empowering women, strengthening ukhuwah and building a connected community where women can grow, lead and uplift generations together.</p>
+                        </div>
+                        <div class="news-detail-cta-wrap">
+                            <button class="news-detail-cta scroll-to-gallery">
+                                View Gallery <i class="fas fa-images" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Detail 32 (AI for Business) -->
+                    <article class="news-card-detail" id="event-tab-32" role="tabpanel" aria-labelledby="tab-32" data-gallery-filter="{{ $newsGallerySlugs[32] ?? '' }}">
+                        <div class="news-detail-image-wrap">
+                            <img src="{{ asset('welfare/img/news/insights/32.jpg') }}" alt="MUKMIN × DTC: AI for Business">
+                        </div>
+                        <div class="news-detail-header">
+                            <div class="news-detail-title-wrap">
+                                <span class="news-detail-accent"></span>
+                                <h4 class="news-detail-title">MUKMIN × DTC: AI for Business</h4>
+                            </div>
+                            <div class="news-detail-meta">
+                                <span><i class="fas fa-calendar-alt" aria-hidden="true"></i> 31 October 2026</span>
+                                <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Microsoft Malaysia, Kuala Lumpur</span>
+                            </div>
+                        </div>
+                        <div class="news-detail-description">
+                            <p>MUKMIN, in collaboration with DTC, organised AI for Business, a dedicated session aimed at introducing businesses and entrepreneurs to the opportunities and applications of artificial intelligence in today's evolving business landscape.</p>
+                            <p>Held at Microsoft Malaysia, the session provided a platform for participants to explore how AI can support business innovation, improve operational efficiency and strengthen digital capabilities.</p>
+                            <p>The programme reflects MUKMIN's continued commitment to economic empowerment and equipping the community with relevant skills and knowledge to navigate an increasingly technology-driven economy.</p>
+                            <p>MUKMIN extends its appreciation to DTC for the collaboration and Microsoft Malaysia for its support as the official venue sponsor.</p>
+                        </div>
+                        <div class="news-detail-cta-wrap">
+                            <button class="news-detail-cta scroll-to-gallery">
+                                View Gallery <i class="fas fa-images" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Detail 31 (2nd EXCO Meeting) -->
+                    <article class="news-card-detail" id="event-tab-31" role="tabpanel" aria-labelledby="tab-31" data-gallery-filter="{{ $newsGallerySlugs[31] ?? '' }}">
+                        <div class="news-detail-image-wrap">
+                            <img src="{{ asset('welfare/img/news/insights/31.jpg') }}" alt="MUKMIN's 2nd EXCO Meeting">
+                        </div>
+                        <div class="news-detail-header">
+                            <div class="news-detail-title-wrap">
+                                <span class="news-detail-accent"></span>
+                                <h4 class="news-detail-title">MUKMIN's 2nd EXCO Meeting</h4>
+                            </div>
+                            <div class="news-detail-meta">
+                                <span><i class="fas fa-calendar-alt" aria-hidden="true"></i> 17 October 2026</span>
+                                <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Dewan Alam Indah, George Town, Pulau Pinang</span>
+                            </div>
+                        </div>
+                        <div class="news-detail-description">
+                            <p>MUKMIN convened its 2nd Executive Committee (EXCO) Meeting in Penang, bringing together members of its national leadership to review organisational progress, strengthen coordination and advance the implementation of its strategic priorities.</p>
+                            <p>The meeting provided a platform for the EXCO to deliberate on key organisational developments, assess the progress of ongoing initiatives and align efforts across the organisation's various portfolios and Impact Areas. Discussions also centred on strengthening operational effectiveness, enhancing leadership accountability, expanding strategic partnerships and ensuring the effective delivery of programmes benefiting the Indian Muslim community.</p>
+                            <p>As MUKMIN continues to expand its national presence and institutional capabilities, the meeting reinforced the importance of collective leadership, structured governance and coordinated execution in translating its vision into tangible community outcomes.</p>
+                            <p>The session concluded with a renewed commitment from EXCO members to work collaboratively in advancing MUKMIN's mission, strengthening its organisational foundations and driving sustainable progress for the community it represents.</p>
+                        </div>
+                        <div class="news-detail-cta-wrap">
+                            <button class="news-detail-cta scroll-to-gallery">
+                                View Gallery <i class="fas fa-images" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Detail 30 (Heritage Through Cinema) -->
+                    <article class="news-card-detail" id="event-tab-30" role="tabpanel" aria-labelledby="tab-30" data-gallery-filter="{{ $newsGallerySlugs[30] ?? '' }}">
+                        <div class="news-detail-image-wrap">
+                            <img src="{{ asset('welfare/img/news/insights/30.jpg') }}" alt="Celebrating Heritage Through Cinema">
+                        </div>
+                        <div class="news-detail-header">
+                            <div class="news-detail-title-wrap">
+                                <span class="news-detail-accent"></span>
+                                <h4 class="news-detail-title">Celebrating Heritage Through Cinema</h4>
+                            </div>
+                            <div class="news-detail-meta">
+                                <span><i class="fas fa-calendar-alt" aria-hidden="true"></i> 27 September 2026</span>
+                                <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Syed Bistro Hall, Jalan Dang Wangi, Kuala Lumpur</span>
+                            </div>
+                        </div>
+                        <div class="news-detail-description">
+                            <p>Bringing culture, identity and community storytelling into focus, MUKMIN joined fellow community organisations in hosting a special screening of Habeebi, an evening dedicated to celebrating heritage and reflecting on the stories that shape collective identity.</p>
+                            <p>The event featured a special screening attended by the film's director, Meera Kathiravan, offering guests an opportunity to engage with the creative vision and cultural narratives behind the production. The screening was followed by a dinner gathering at Syed Bistro, bringing together MUKMIN leaders, EXCO members and representatives from the participating organisations.</p>
+                            <p>Hosted by Dato' Fardul Idris, Chairman of MUKMIN's Culture & Heritage Development Bureau, the evening continued with meaningful conversations on the preservation of Indian Muslim heritage, the importance of cultural representation and the responsibility of passing traditions, values and stories to future generations.</p>
+                            <p>The initiative was organised collaboratively by Indian Muslim Community Malaysia, MMYC, SIMS and MUKMIN, reflecting the collective efforts of community organisations to create platforms that celebrate heritage, encourage cultural appreciation and strengthen community bonds.</p>
+                            <p>Beyond the cinematic experience, the gathering served as a reminder that heritage is more than history; it is an enduring expression of identity, belonging and the stories we carry forward.</p>
+                        </div>
+                        <div class="news-detail-cta-wrap">
+                            <button class="news-detail-cta scroll-to-gallery">
+                                View Gallery <i class="fas fa-images" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Detail 29 (MFLS Scholars Day) -->
+                    <article class="news-card-detail" id="event-tab-29" role="tabpanel" aria-labelledby="tab-29" data-gallery-filter="{{ $newsGallerySlugs[29] ?? '' }}">
+                        <div class="news-detail-image-wrap">
+                            <img src="{{ asset('welfare/img/news/insights/29.jpg') }}" alt="MFLS Scholars Day 2026">
+                        </div>
+                        <div class="news-detail-header">
+                            <div class="news-detail-title-wrap">
+                                <span class="news-detail-accent"></span>
+                                <h4 class="news-detail-title">MFLS Scholars Day 2026: 65 Dreams, One Future</h4>
+                            </div>
+                            <div class="news-detail-meta">
+                                <span><i class="fas fa-calendar-alt" aria-hidden="true"></i> 19 September 2026</span>
+                                <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> University of Cyberjaya, Selangor</span>
+                            </div>
+                        </div>
+                        <div class="news-detail-description">
+                            <p>MUKMIN marked a historic milestone with the inaugural MFLS Scholars Day 2026, welcoming 65 scholars under the MUKMIN Future Leaders Scholarship (MFLS). The occasion celebrated new opportunities in higher education and MUKMIN's commitment to nurturing the next generation of leaders.</p>
+                            <p>The event was graced by distinguished guests, including YBhg. Datuk Professor Dr. Azlinda Azman, Director General of Higher Education, Ministry of Higher Education; H.E. Shri Somnath Ghosh, High Commissioner of India to Malaysia; and YBhg. Tan Sri Dato' Dr. R. Palan, Chairman of University of Cyberjaya.</p>
+                            <p>MUKMIN also recognised the contributions of its education partners, PTPTN, Adopt A Graduate donors, strategic partners, Council of Advisors, CEC, EXCO and FIKRAH Advisory, whose collective support has helped make these educational opportunities possible.</p>
+                            <p>Beyond scholarships, MFLS represents a shared promise to walk alongside students throughout their educational journeys, empowering them to achieve their aspirations and eventually give back to the community.</p>
+                            <p>65 scholars. 65 dreams. One community. A future taking shape.</p>
+                        </div>
+                        <div class="news-detail-cta-wrap">
+                            <button class="news-detail-cta scroll-to-gallery">
+                                View Gallery <i class="fas fa-images" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Detail 28 (Maulidur Rasul) -->
+                    <article class="news-card-detail" id="event-tab-28" role="tabpanel" aria-labelledby="tab-28" data-gallery-filter="{{ $newsGallerySlugs[28] ?? '' }}">
+                        <div class="news-detail-image-wrap">
+                            <img src="{{ asset('welfare/img/news/insights/28.jpg') }}" alt="Maulidur Rasul Procession 1448H/2026">
+                        </div>
+                        <div class="news-detail-header">
+                            <div class="news-detail-title-wrap">
+                                <span class="news-detail-accent"></span>
+                                <h4 class="news-detail-title">Maulidur Rasul Procession 1448H/2026</h4>
+                            </div>
+                            <div class="news-detail-meta">
+                                <span><i class="fas fa-calendar-alt" aria-hidden="true"></i> 29 August 2026</span>
+                                <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Masjid India Grounds, Kuala Lumpur</span>
+                            </div>
+                        </div>
+                        <div class="news-detail-description">
+                            <p>In a meaningful expression of faith, unity and community solidarity, MUKMIN supported the Maulidur Rasul procession organised by the Malaysian Muslim Youth Council (MMYC), alongside the participation of various non-governmental organisations and community groups.</p>
+                            <p>Held at the grounds of Masjid India, Kuala Lumpur, the procession brought together members of the community in commemorating the birth of Prophet Muhammad SAW and reflecting on his enduring teachings, exemplary character and values of compassion, humility, brotherhood and service to humanity.</p>
+                            <p>MUKMIN's support for the initiative reflects its continued commitment to strengthening religious consciousness, nurturing community bonds and promoting the values that form an integral part of Indian Muslim identity. The occasion also provided an opportunity for community organisations and participants to come together in a shared expression of reverence, solidarity and collective purpose.</p>
+                            <p>Through its support of initiatives such as this, MUKMIN continues to encourage meaningful collaboration with youth movements, civil society organisations and community stakeholders in preserving religious and cultural values while fostering a stronger sense of belonging across generations.</p>
+                            <p>The procession served as a timely reminder of the importance of embodying the Prophet's teachings not only through remembrance, but also through everyday actions, community engagement and service to others.</p>
+                        </div>
+                        <div class="news-detail-cta-wrap">
+                            <button class="news-detail-cta scroll-to-gallery">
+                                View Gallery <i class="fas fa-images" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Detail 27 (MUKMIN Skills) -->
+                    <article class="news-card-detail" id="event-tab-27" role="tabpanel" aria-labelledby="tab-27" data-gallery-filter="{{ $newsGallerySlugs[27] ?? '' }}">
+                        <div class="news-detail-image-wrap">
+                            <img src="{{ asset('welfare/img/news/insights/27.jpg') }}" alt="MUKMIN Skills">
+                        </div>
+                        <div class="news-detail-header">
+                            <div class="news-detail-title-wrap">
+                                <span class="news-detail-accent"></span>
+                                <h4 class="news-detail-title">MUKMIN Skills: Building a Future-Ready Workforce</h4>
+                            </div>
+                            <div class="news-detail-meta">
+                                <span><i class="fas fa-calendar-alt" aria-hidden="true"></i> 9 August 2026</span>
+                                <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> The Arch Galleries, Kuala Lumpur</span>
+                            </div>
+                        </div>
+                        <div class="news-detail-description">
+                            <p>MUKMIN officially launched MUKMIN Skills on 9 August 2026 at The Arch Galleries, Kuala Lumpur, officiated by YB Dato' Seri Dr. Zambry Abd Kadir, Minister of Higher Education, representing YAB Deputy Prime Minister Dato' Seri Dr. Ahmad Zahid Hamidi.</p>
+                            <p>MUKMIN Skills is a national platform designed to empower talent, strengthen employability and create future-ready pathways through TVET, professional certifications, digital skills, entrepreneurship and lifelong learning.</p>
+                            <p>With a five-year target of upskilling 50,000 individuals, the initiative aims to bridge the gap between talent and industry by bringing together government, educational institutions, industry partners and community organisations.</p>
+                            <p>Through MUKMIN Skills, MUKMIN seeks to transform skills into opportunities, opportunities into sustainable livelihoods and talent into a driving force for community and national development.</p>
+                        </div>
+                        <div class="news-detail-cta-wrap">
+                            <button class="news-detail-cta scroll-to-gallery">
+                                View Gallery <i class="fas fa-images" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Detail 25 (IMTF 2030) -->
+                    <article class="news-card-detail" id="event-tab-25" role="tabpanel" aria-labelledby="tab-25" data-gallery-filter="{{ $newsGallerySlugs[25] ?? '' }}">
+                        <div class="news-detail-image-wrap">
+                            <img src="{{ asset('welfare/img/news/insights/25.jpg') }}" alt="Official Launch of Indian Muslim Transformational Framework 2030">
+                        </div>
+                        <div class="news-detail-header">
+                            <div class="news-detail-title-wrap">
+                                <span class="news-detail-accent"></span>
+                                <h4 class="news-detail-title">Official Launch of Indian Muslim Transformational Framework 2030</h4>
+                            </div>
+                            <div class="news-detail-meta">
+                                <span><i class="fas fa-calendar-alt" aria-hidden="true"></i> 24 July 2026</span>
+                                <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> PICCA Convention Centre, Pulau Pinang</span>
+                            </div>
+                        </div>
+                        <div class="news-detail-description">
+                            <p>MUKMIN marked a historic milestone with the official launch of the Indian Muslim Transformational Framework 2030 (#IMTF2030) on 24 July 2026 at PICCA Convention Centre, Penang, officiated by YAB Dato' Seri Anwar Ibrahim, Prime Minister of Malaysia.</p>
+                            <p>The framework establishes a five-year roadmap to drive the socio-economic advancement of the Indian Muslim community, focusing on education and talent development, economic empowerment, leadership, institutional strengthening and community development.</p>
+                            <p>The launch also highlighted MUKMIN's commitment to education through the MUKMIN Future Leaders Scholarship (MFLS), alongside strategic partnerships and national initiatives aimed at creating sustainable opportunities for the next generation.</p>
+                            <p>IMTF2030 represents a collective commitment to turning aspirations into measurable impact and building a stronger, more empowered and future-ready community by 2030.</p>
+                        </div>
+                        <div class="news-detail-cta-wrap">
+                            <button class="news-detail-cta scroll-to-gallery">
+                                View Gallery <i class="fas fa-images" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Detail 26 (First MFLS Scholars) -->
+                    <article class="news-card-detail" id="event-tab-26" role="tabpanel" aria-labelledby="tab-26" data-gallery-filter="{{ $newsGallerySlugs[26] ?? '' }}">
+                        <div class="news-detail-image-wrap">
+                            <img src="{{ asset('welfare/img/news/insights/26.jpg') }}" alt="Meet Our First Batch of MFLS Scholars">
+                        </div>
+                        <div class="news-detail-header">
+                            <div class="news-detail-title-wrap">
+                                <span class="news-detail-accent"></span>
+                                <h4 class="news-detail-title">Meet Our First Batch of MFLS Scholars</h4>
+                            </div>
+                            <div class="news-detail-meta">
+                                <span><i class="fas fa-calendar-alt" aria-hidden="true"></i> 24 July 2026</span>
+                                <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> PICCA Convention Centre, Pulau Pinang</span>
+                            </div>
+                        </div>
+                        <div class="news-detail-description">
+                            <p>MUKMIN proudly celebrates its first batch of nine recipients under the MUKMIN Future Leaders Scholarship (MFLS), marking a significant step in its commitment to expanding access to higher education for the Indian Muslim community.</p>
+                            <p>The recipients have secured opportunities to pursue various fields of study, including engineering, dentistry, education, nursing, law and computer science across several partner institutions.</p>
+                            <p>This milestone represents more than financial assistance. It reflects MUKMIN's vision of nurturing future professionals, developing talent and empowering the next generation through education.</p>
+                            <p>As these students embark on their academic journeys, MUKMIN wishes them every success and looks forward to seeing them grow into future leaders who will contribute meaningfully to society.</p>
+                        </div>
+                        <div class="news-detail-cta-wrap">
+                            <button class="news-detail-cta scroll-to-gallery">
+                                View Gallery <i class="fas fa-images" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Detail 23 (Northern Affiliates Meeting) -->
+                    <article class="news-card-detail" id="event-tab-23" role="tabpanel" aria-labelledby="tab-23" data-gallery-filter="{{ $newsGallerySlugs[23] ?? '' }}">
+                        <div class="news-detail-image-wrap">
+                            <img src="{{ asset('welfare/img/news/insights/23.jpg') }}" alt="MUKMIN's Northern Affiliates Meeting">
+                        </div>
+                        <div class="news-detail-header">
+                            <div class="news-detail-title-wrap">
+                                <span class="news-detail-accent"></span>
+                                <h4 class="news-detail-title">MUKMIN's Northern Affiliates Meeting</h4>
+                            </div>
+                            <div class="news-detail-meta">
+                                <span><i class="fas fa-calendar-alt" aria-hidden="true"></i> 4 July 2026</span>
+                                <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Bilik Mesyuarat Persatuan Hidayatulah Islam, Georgetown, Penang</span>
+                            </div>
+                        </div>
+                        <div class="news-detail-description">
+                            <p>MUKMIN convened its Northern Affiliates Meeting, bringing together over 80 representatives from more than 40 affiliated associations, madrasah, surau and community organisations.</p>
+                            <p>The meeting was chaired by MUKMIN President, Datuk Wira Shahul Dawood, alongside the Deputy Presidents, Vice Presidents and EXCO members, providing a platform for meaningful engagement, updates and strategic discussions with affiliates across the Northern Region.</p>
+                            <p>The session focused on updating affiliates on MUKMIN's progress, strengthening organisational alignment and establishing a collective roadmap for the way forward. Key discussions included the MUKMIN Future Leaders Scholarship (MFLS), the Adopt A Graduate Programme, and preparations towards the launch of the Indian Muslim Transformational Framework 2030 (IMTF2030) and MUKMIN's official launch.</p>
+                            <p>The gathering reaffirmed MUKMIN's commitment to working closely with its affiliates and community organisations, recognising their important role in driving grassroots engagement, strengthening representation and advancing the collective aspirations of the Indian Muslim community.</p>
+                            <p>Through continued collaboration and a shared vision, MUKMIN aims to build a stronger, more connected and empowered community.</p>
+                        </div>
+                        <div class="news-detail-cta-wrap">
+                            <button class="news-detail-cta scroll-to-gallery">
+                                View Gallery <i class="fas fa-images" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Detail 24 (Football Watch Party) -->
+                    <article class="news-card-detail" id="event-tab-24" role="tabpanel" aria-labelledby="tab-24" data-gallery-filter="{{ $newsGallerySlugs[24] ?? '' }}">
+                        <div class="news-detail-image-wrap">
+                            <img src="{{ asset('welfare/img/news/insights/24.jpg') }}" alt="Bola Lepas Salah @ MUKMIN Football Watch Party">
+                        </div>
+                        <div class="news-detail-header">
+                            <div class="news-detail-title-wrap">
+                                <span class="news-detail-accent"></span>
+                                <h4 class="news-detail-title">Bola Lepas Salah @ MUKMIN Football Watch Party</h4>
+                            </div>
+                            <div class="news-detail-meta">
+                                <span><i class="fas fa-calendar-alt" aria-hidden="true"></i> 4 July 2026</span>
+                                <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Restoran Ali Maju, Sri Rampai, Selangor</span>
+                            </div>
+                        </div>
+                        <div class="news-detail-description">
+                            <p>Organised by the MUKMIN Youth and Sports Bureau, Bola Lepas Solah – Pray Together. Watch Together. brought the community together for a morning of faith, football and fellowship.</p>
+                            <p>Held at Restoran Ali Maju, Sri Rampai, on 4 July 2026, the programme began with Subuh prayers, followed by a live screening of the FIFA World Cup Round of 32 match between Argentina and Cape Verde.</p>
+                            <p>Participants also enjoyed breakfast and coffee, alongside opportunities to connect, network and strengthen community relationships.</p>
+                            <p>Beyond the excitement of the game, the initiative reflected MUKMIN's commitment to creating meaningful community experiences that bring people together through shared interests, faith and fellowship.</p>
+                            <p>Through initiatives like these, the MUKMIN Youth and Sports Bureau continues to encourage youth participation, community engagement and a stronger sense of belonging.</p>
+                        </div>
+                        <div class="news-detail-cta-wrap">
+                            <button class="news-detail-cta scroll-to-gallery">
+                                View Gallery <i class="fas fa-images" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </article>
+
                     <!-- Detail 22 (1st EXCO Meeting) -->
-                    <article class="news-card-detail active" id="event-tab-22" role="tabpanel" aria-labelledby="tab-22" data-gallery-filter="{{ $newsGallerySlugs[22] ?? '' }}">
+                    <article class="news-card-detail" id="event-tab-22" role="tabpanel" aria-labelledby="tab-22" data-gallery-filter="{{ $newsGallerySlugs[22] ?? '' }}">
                         <div class="news-detail-image-wrap">
                             <img src="{{ asset('welfare/img/news/insights/22.png') }}" alt="MUKMIN's 1st EXCO Meeting">
                         </div>
