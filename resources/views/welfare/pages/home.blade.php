@@ -790,6 +790,12 @@
                     <img src="{{ asset('welfare/img/banner-4.png') }}" alt="Our Ecosystem">
                 </picture>
             </a>
+            <a href="{{ route('welfare.impact.mfls') }}" class="slide">
+                <img src="{{ asset('welfare/img/banner-scholars.jpg') }}" alt="Congratulations to our first cohort of MFLS scholars">
+            </a>
+            <a href="{{ route('welfare.donate') }}" class="slide">
+                <img src="{{ asset('welfare/img/banner-donors.jpg') }}" alt="Our MUKMIN Donors. Building a better future, together.">
+            </a>
 
             <!-- Slider Controls -->
             <button class="slider-prev" id="slider-prev"><i class="fas fa-chevron-left"></i></button>
@@ -799,6 +805,8 @@
                 <span class="dot" data-index="1"></span>
                 <span class="dot" data-index="2"></span>
                 <span class="dot" data-index="3"></span>
+                <span class="dot" data-index="4"></span>
+                <span class="dot" data-index="5"></span>
             </div>
         </div>
     </section>
