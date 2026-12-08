@@ -791,10 +791,16 @@
                 </picture>
             </a>
             <a href="{{ route('welfare.impact.mfls') }}" class="slide">
-                <img src="{{ asset('welfare/img/banner-scholars.jpg') }}" alt="Congratulations to our first cohort of MFLS scholars">
+                <picture>
+                    <source media="(max-width: 768px)" srcset="{{ asset('welfare/img/banner-scholars-mobile.jpg') }}">
+                    <img src="{{ asset('welfare/img/banner-scholars.jpg') }}" alt="Congratulations to our first cohort of MFLS scholars">
+                </picture>
             </a>
             <a href="{{ route('welfare.donate') }}" class="slide">
-                <img src="{{ asset('welfare/img/banner-donors.jpg') }}" alt="Our MUKMIN Donors. Building a better future, together.">
+                <picture>
+                    <source media="(max-width: 768px)" srcset="{{ asset('welfare/img/banner-donors-mobile.jpg') }}">
+                    <img src="{{ asset('welfare/img/banner-donors.jpg') }}" alt="Our MUKMIN Donors. Building a better future, together.">
+                </picture>
             </a>
 
             <!-- Slider Controls -->
