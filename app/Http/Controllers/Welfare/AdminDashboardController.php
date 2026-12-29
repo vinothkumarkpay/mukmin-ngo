@@ -912,7 +912,7 @@ class AdminDashboardController extends Controller
     }
 
     // Export submissions to CSV format
-    public function exportCsv($type)
+    public function exportCsv(Request $request, $type)
     {
         $this->authorizeSubmission($type, 'export');
 
@@ -925,7 +925,9 @@ class AdminDashboardController extends Controller
             "Expires"             => "0"
         ];
 
-        $callback = function() use($type) {
+        $records = $this->exportRecords($request, $type);
+
+        $callback = function() use($type, $records) {
             $file = fopen('php://output', 'w');
             
             // Add UTF-8 BOM for Excel compatibility
@@ -934,7 +936,7 @@ class AdminDashboardController extends Controller
             switch ($type) {
                 case 'feedback':
                     fputcsv($file, ['ID', 'Date', 'Full Name', 'NRIC', 'Organisation', 'Position', 'State', 'Address', 'Email', 'Phone', 'Categories', 'Other Category', 'Suggestion', 'Benefits', 'Contact Consent', 'Preferred Methods', 'Status']);
-                    foreach (FeedbackSubmission::all() as $item) {
+                    foreach ($records as $item) {
                         fputcsv($file, [
                             $item->id,
                             $item->created_at,
@@ -959,7 +961,7 @@ class AdminDashboardController extends Controller
 
                 case 'ordinary':
                     fputcsv($file, ['ID', 'Date', 'Organisation Name', 'Reg Number', 'Reg Date', 'State', 'Address', 'Postcode', 'City', 'Established', 'Congregation Size', 'Email', 'Phone', 'Website', 'Org Types', 'Org Types Other', 'Activities', 'Activities Other', 'Registered ROS', 'President Name', 'President Email', 'President Phone', 'Secretary Name', 'Secretary Email', 'Secretary Phone', 'Status']);
-                    foreach (OrdinaryMemberSubmission::all() as $item) {
+                    foreach ($records as $item) {
                         $bearers = $item->key_office_bearers;
                         fputcsv($file, [
                             $item->id,
@@ -994,7 +996,7 @@ class AdminDashboardController extends Controller
 
                 case 'friends':
                     fputcsv($file, ['ID', 'Date', 'Type', 'Others Specify', 'Org Name', 'Org State', 'Org Address', 'Org Email', 'Org Phone', 'Official Contact Person Name', 'Org Website', 'Ind Name', 'Ind NRIC', 'Ind State', 'Ind Profession', 'Ind Profession Other', 'Ind Address', 'Ind Email', 'Ind Phone', 'Ind Area of Interest', 'Status']);
-                    foreach (FriendMemberSubmission::all() as $item) {
+                    foreach ($records as $item) {
                         fputcsv($file, [
                             $item->id,
                             $item->created_at,
@@ -1023,7 +1025,7 @@ class AdminDashboardController extends Controller
 
                 case 'mentor':
                     fputcsv($file, ['ID', 'Date', 'Full Name', 'NRIC/Passport', 'Gender', 'Occupation', 'Organisation', 'Position', 'Years Experience', 'State', 'Address', 'Email', 'Phone', 'LinkedIn', 'Expertise Areas', 'Expertise Other', 'Formats', 'Commitments', 'Experience Description', 'Has Served Before', 'Served Before Details', 'Status']);
-                    foreach (MentorSubmission::all() as $item) {
+                    foreach ($records as $item) {
                         fputcsv($file, [
                             $item->id,
                             $item->created_at,
@@ -1053,7 +1055,7 @@ class AdminDashboardController extends Controller
 
                 case 'partner':
                     fputcsv($file, ['ID', 'Date', 'Company Name', 'Contact Person', 'Position', 'Reg Number', 'Email', 'Phone', 'Office Address', 'State/Country', 'Org Types', 'Org Types Other', 'Collaboration Areas', 'Collaboration Other', 'Partnership Types', 'Partnership Other', 'Proposal Details', 'Expected Outcomes', 'Has Collaborated', 'Previous Collab Details', 'Supporting Documents', 'Status']);
-                    foreach (PartnerSubmission::all() as $item) {
+                    foreach ($records as $item) {
                         fputcsv($file, [
                             $item->id,
                             $item->created_at,
@@ -1083,7 +1085,7 @@ class AdminDashboardController extends Controller
 
                 case 'volunteer':
                     fputcsv($file, ['ID', 'Date', 'Full Name', 'NRIC/Passport', 'Gender', 'Occupation/Study', 'Organisation', 'State', 'Address', 'Email', 'Phone', 'Interest Areas', 'Interest Other', 'Skills/Expertise', 'Preferred Mode', 'Availability', 'Has Volunteered Before', 'Volunteered Details', 'Emergency Name', 'Emergency Relationship', 'Emergency Phone', 'Status']);
-                    foreach (VolunteerSubmission::all() as $item) {
+                    foreach ($records as $item) {
                         fputcsv($file, [
                             $item->id,
                             $item->created_at,
@@ -1113,7 +1115,7 @@ class AdminDashboardController extends Controller
 
                 case 'contact':
                     fputcsv($file, ['ID', 'Date', 'Name', 'Email', 'Phone', 'Message', 'Status']);
-                    foreach (ContactSubmission::all() as $item) {
+                    foreach ($records as $item) {
                         fputcsv($file, [
                             $item->id,
                             $item->created_at,
@@ -1145,7 +1147,7 @@ class AdminDashboardController extends Controller
                         // Emergency + status
                         'Emergency Name', 'Emergency Relationship', 'Emergency Phone', 'Status',
                     ]);
-                    foreach (CommunityAidSubmission::all() as $item) {
+                    foreach ($records as $item) {
                         fputcsv($file, [
                             $item->id,
                             $item->created_at,
@@ -1228,7 +1230,7 @@ class AdminDashboardController extends Controller
 
                 case 'mfls':
                     fputcsv($file, ['ID', 'Date', 'Email', 'Full Name', 'NRIC', 'NRIC Front', 'NRIC Back', 'DOB', 'Gender', 'Age', 'Citizenship', 'Marital Status', 'Phone', 'Address', 'State', 'Postcode', 'Partner Institution', 'Selected Programme', 'Current Qualification', 'Institution', 'Year of Completion', 'CGPA/Result', 'Household Income', 'Father Name', 'Father Occupation', 'Mother Name', 'Mother Occupation', 'Dependents', 'Sibling Information', 'Other Scholarship', 'Status']);
-                    foreach (MflsScholarshipSubmission::all() as $item) {
+                    foreach ($records as $item) {
                         fputcsv($file, [
                             $item->id,
                             $item->created_at,
@@ -1269,6 +1271,33 @@ class AdminDashboardController extends Controller
         };
 
         return Response::stream($callback, 200, $headers);
+    }
+
+    private function exportRecords(Request $request, string $type)
+    {
+        $query = match ($type) {
+            'feedback' => FeedbackSubmission::query(),
+            'ordinary' => OrdinaryMemberSubmission::query(),
+            'friends' => FriendMemberSubmission::query(),
+            'mentor' => MentorSubmission::query(),
+            'partner' => PartnerSubmission::query(),
+            'volunteer' => VolunteerSubmission::query(),
+            'contact' => ContactSubmission::query(),
+            'aid' => CommunityAidSubmission::query(),
+            'mfls' => MflsScholarshipSubmission::query(),
+            default => null,
+        };
+
+        if ($query === null) {
+            return collect();
+        }
+
+        $tab = array_search($type, self::SUBMISSION_TAB_TYPES, true);
+        if (is_string($tab)) {
+            $request->merge(['admin_tab' => $tab]);
+        }
+
+        return $this->loadSubmissions($type, $query, $this->resolveSubmissionFilters($request), $type);
     }
 
     public function downloadImportTemplate($type, SubmissionImporter $importer)

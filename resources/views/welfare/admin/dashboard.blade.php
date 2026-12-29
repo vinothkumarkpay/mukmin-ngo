@@ -7,6 +7,22 @@
     $allowedPanelIds = $allowedPanelIds ?? [];
     $canPanel = fn ($panelId) => in_array($panelId, $allowedPanelIds, true);
     $isActivePanel = fn ($panelId) => ($activeTab ?? 'panel-overview') === $panelId;
+    $submissionExportQuery = collect(request()->only([
+        'submission_status',
+        'filter_q',
+        'filter_state',
+        'filter_date_from',
+        'filter_date_to',
+        'filter_partner',
+        'filter_programme',
+        'filter_qualification',
+        'filter_household_income',
+        'filter_gender',
+        'filter_mode',
+        'filter_entity_type',
+        'filter_ros',
+        'filter_aid_type',
+    ]))->filter(fn ($value) => $value !== null && $value !== '')->all();
 @endphp
 <div class="dashboard-wrapper">
     @include('welfare.admin.partials.admin-sidebar', [
@@ -235,7 +251,7 @@
                     <div class="card-header">
                         <h3>Feedback & Suggestion Submissions</h3>
                         <div class="card-actions">
-                            <a href="{{ route('welfare.admin.export', 'feedback') }}" class="btn-admin btn-admin-secondary">
+                            <a href="{{ route('welfare.admin.export', array_merge(['type' => 'feedback'], $submissionExportQuery)) }}" class="btn-admin btn-admin-secondary">
                                 <i class="fas fa-download"></i> Export CSV
                             </a>
                             @include('welfare.admin.partials.import-actions', ['type' => 'feedback'])
@@ -298,7 +314,7 @@
                     <div class="card-header">
                         <h3>Ordinary Organisation Membership Applications</h3>
                         <div class="card-actions">
-                            <a href="{{ route('welfare.admin.export', 'ordinary') }}" class="btn-admin btn-admin-secondary">
+                            <a href="{{ route('welfare.admin.export', array_merge(['type' => 'ordinary'], $submissionExportQuery)) }}" class="btn-admin btn-admin-secondary">
                                 <i class="fas fa-download"></i> Export CSV
                             </a>
                             @include('welfare.admin.partials.import-actions', ['type' => 'ordinary'])
@@ -361,7 +377,7 @@
                                     <span class="admin-toggle-state" id="friends-welcome-email-state">{{ $friendsWelcomeEmailEnabled ? 'On' : 'Off' }}</span>
                                 </label>
                             @endif
-                            <a href="{{ route('welfare.admin.export', 'friends') }}" class="btn-admin btn-admin-secondary">
+                            <a href="{{ route('welfare.admin.export', array_merge(['type' => 'friends'], $submissionExportQuery)) }}" class="btn-admin btn-admin-secondary">
                                 <i class="fas fa-download"></i> Export CSV
                             </a>
                             @include('welfare.admin.partials.import-actions', ['type' => 'friends'])
@@ -440,7 +456,7 @@
                     <div class="card-header">
                         <h3>Mentor Registration Submissions</h3>
                         <div class="card-actions">
-                            <a href="{{ route('welfare.admin.export', 'mentor') }}" class="btn-admin btn-admin-secondary">
+                            <a href="{{ route('welfare.admin.export', array_merge(['type' => 'mentor'], $submissionExportQuery)) }}" class="btn-admin btn-admin-secondary">
                                 <i class="fas fa-download"></i> Export CSV
                             </a>
                             @include('welfare.admin.partials.import-actions', ['type' => 'mentor'])
@@ -499,7 +515,7 @@
                     <div class="card-header">
                         <h3>Partnership & Collaboration Proposals</h3>
                         <div class="card-actions">
-                            <a href="{{ route('welfare.admin.export', 'partner') }}" class="btn-admin btn-admin-secondary">
+                            <a href="{{ route('welfare.admin.export', array_merge(['type' => 'partner'], $submissionExportQuery)) }}" class="btn-admin btn-admin-secondary">
                                 <i class="fas fa-download"></i> Export CSV
                             </a>
                             @include('welfare.admin.partials.import-actions', ['type' => 'partner'])
@@ -556,7 +572,7 @@
                     <div class="card-header">
                         <h3>Volunteer Registration Submissions</h3>
                         <div class="card-actions">
-                            <a href="{{ route('welfare.admin.export', 'volunteer') }}" class="btn-admin btn-admin-secondary">
+                            <a href="{{ route('welfare.admin.export', array_merge(['type' => 'volunteer'], $submissionExportQuery)) }}" class="btn-admin btn-admin-secondary">
                                 <i class="fas fa-download"></i> Export CSV
                             </a>
                             @include('welfare.admin.partials.import-actions', ['type' => 'volunteer'])
@@ -640,7 +656,7 @@
                     <div class="card-header">
                         <h3>Contact Us Messages</h3>
                         <div class="card-actions">
-                            <a href="{{ route('welfare.admin.export', 'contact') }}" class="btn-admin btn-admin-secondary">
+                            <a href="{{ route('welfare.admin.export', array_merge(['type' => 'contact'], $submissionExportQuery)) }}" class="btn-admin btn-admin-secondary">
                                 <i class="fas fa-download"></i> Export CSV
                             </a>
                             @include('welfare.admin.partials.import-actions', ['type' => 'contact'])
@@ -695,7 +711,7 @@
                     <div class="card-header">
                         <h3>Education Aid & Assistance Requests</h3>
                         <div class="card-actions">
-                            <a href="{{ route('welfare.admin.export', 'aid') }}" class="btn-admin btn-admin-secondary">
+                            <a href="{{ route('welfare.admin.export', array_merge(['type' => 'aid'], $submissionExportQuery)) }}" class="btn-admin btn-admin-secondary">
                                 <i class="fas fa-download"></i> Export CSV
                             </a>
                             @include('welfare.admin.partials.import-actions', ['type' => 'aid'])
@@ -761,7 +777,7 @@
                     <div class="card-header">
                         <h3>MFLS Scholarship Applications</h3>
                         <div class="card-actions">
-                            <a href="{{ route('welfare.admin.export', 'mfls') }}" class="btn-admin btn-admin-secondary">
+                            <a href="{{ route('welfare.admin.export', array_merge(['type' => 'mfls'], $submissionExportQuery)) }}" class="btn-admin btn-admin-secondary">
                                 <i class="fas fa-download"></i> Export CSV
                             </a>
                             @include('welfare.admin.partials.import-actions', ['type' => 'mfls'])

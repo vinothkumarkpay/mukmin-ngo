@@ -381,6 +381,59 @@ class CommunityAidSubmissionTest extends TestCase
         $response->assertSee('1 result', false);
     }
 
+    public function test_friends_filtered_export_downloads_only_matching_records(): void
+    {
+        \App\Models\FriendMemberSubmission::create([
+            'entity_type' => 'Individual',
+            'ind_name' => 'Completed Friend',
+            'ind_nric' => '950202105411',
+            'ind_state' => 'Selangor',
+            'ind_address' => 'Shah Alam',
+            'ind_postcode' => '40000',
+            'ind_email' => 'completedfriend@example.com',
+            'ind_phone' => '+60111111111',
+            'declaration_confirmed' => true,
+            'status' => 'completed',
+        ]);
+
+        \App\Models\FriendMemberSubmission::create([
+            'entity_type' => 'Individual',
+            'ind_name' => 'Received Friend',
+            'ind_nric' => '950202105422',
+            'ind_state' => 'Johor',
+            'ind_address' => 'Johor Bahru',
+            'ind_postcode' => '80000',
+            'ind_email' => 'receivedfriend@example.com',
+            'ind_phone' => '+60122222222',
+            'declaration_confirmed' => true,
+            'status' => 'received',
+        ]);
+
+        $this->actingAsAdmin();
+
+        $dashboard = $this->get(route('welfare.admin.dashboard', [
+            'admin_tab' => 'panel-friends',
+            'submission_status' => 'completed',
+        ]));
+        $dashboard->assertOk();
+        $dashboard->assertSee('Completed Friend', false);
+        $dashboard->assertDontSee('Received Friend', false);
+        $dashboard->assertSee('submission_status=completed', false);
+
+        $response = $this->get(route('welfare.admin.export', [
+            'type' => 'friends',
+            'submission_status' => 'completed',
+        ]));
+
+        $response->assertOk();
+        $response->assertHeader('Content-Type', 'text/csv; charset=UTF-8');
+
+        $csv = $response->streamedContent();
+        $this->assertStringContainsString('Completed Friend', $csv);
+        $this->assertStringNotContainsString('Received Friend', $csv);
+        $this->assertStringNotContainsString('receivedfriend@example.com', $csv);
+    }
+
     public function test_form_page_includes_education_aid_sections(): void
     {
         $response = $this->get(route('welfare.community-aid'));
