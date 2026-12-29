@@ -12,6 +12,7 @@ use App\Services\Welfare\SisterhoodRegistrationNotifier;
 use App\Support\SisterhoodCollective;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
@@ -199,17 +200,52 @@ class AdminSisterhoodRegistrationController extends Controller
     {
         $this->authorizePermission('sisterhood.manage');
 
+        $admin = $this->adminUser();
+        $recipient = SisterhoodCollective::certificateEmailRecipient((string) $registration->email);
+
+        try {
+            Log::channel('sisterhood_certificate')->info('Admin clicked certificate email', [
+                'admin_id' => optional($admin)->id,
+                'admin_email' => optional($admin)->email,
+                'registration_id' => $registration->id,
+                'recipient' => $recipient,
+            ]);
+        } catch (\Throwable $e) {
+            // Ignore logging failures before send.
+        }
+
         try {
             $mailer->send($registration);
         } catch (\Throwable $e) {
+            try {
+                Log::channel('sisterhood_certificate')->error('Admin certificate email click failed', [
+                    'admin_id' => optional($admin)->id,
+                    'registration_id' => $registration->id,
+                    'recipient' => $recipient,
+                    'error' => $e->getMessage(),
+                ]);
+            } catch (\Throwable $logError) {
+                // Ignore logging failures after send error.
+            }
+
             return redirect()
                 ->back()
                 ->with('error', 'Certificate email failed: ' . $e->getMessage());
         }
 
+        try {
+            Log::channel('sisterhood_certificate')->info('Admin certificate email click succeeded', [
+                'admin_id' => optional($admin)->id,
+                'registration_id' => $registration->id,
+                'recipient' => $recipient,
+            ]);
+        } catch (\Throwable $e) {
+            // Ignore logging failures after send.
+        }
+
         return redirect()
             ->back()
-            ->with('success', 'Thank-you email with certificate sent to ' . SisterhoodCollective::certificateEmailRecipient((string) $registration->email) . '.');
+            ->with('success', 'Thank-you email with certificate sent to ' . $recipient . '.');
     }
 
     public function edit(SisterhoodRegistration $registration)

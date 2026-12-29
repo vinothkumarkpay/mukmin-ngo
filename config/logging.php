@@ -113,6 +113,12 @@ return [
         'emergency' => [
             'path' => storage_path('logs/laravel.log'),
         ],
+
+        'sisterhood_certificate' => [
+            'driver' => 'single',
+            'path' => storage_path('logs/sisterhood-certificate.log'),
+            'level' => 'debug',
+        ],
     ],
 
 ];

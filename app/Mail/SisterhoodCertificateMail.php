@@ -7,6 +7,7 @@ use App\Support\SisterhoodCollective;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Facades\Log;
 
 class SisterhoodCertificateMail extends Mailable
 {
@@ -32,11 +33,26 @@ class SisterhoodCertificateMail extends Mailable
             ->text('emails.sisterhood_certificate_text');
 
         $certificatePath = SisterhoodCollective::certificatePath();
+        $attached = false;
         if (is_file($certificatePath)) {
             $mail->attach($certificatePath, [
                 'as' => SisterhoodCollective::CERTIFICATE_FILENAME,
                 'mime' => 'image/png',
             ]);
+            $attached = true;
+        }
+
+        try {
+            Log::channel('sisterhood_certificate')->info('Certificate email message built', [
+                'registration_id' => $this->registration->id,
+                'subject' => $this->subject,
+                'from_address' => config('mail.from.address'),
+                'from_name' => config('mail.from.name'),
+                'attachment_added' => $attached,
+                'attachment_name' => SisterhoodCollective::CERTIFICATE_FILENAME,
+            ]);
+        } catch (\Throwable $e) {
+            // Ignore logging failures while building the message.
         }
 
         return $mail;
