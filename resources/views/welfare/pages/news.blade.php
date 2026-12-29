@@ -794,8 +794,20 @@
                 <aside class="news-sidebar">
                     <div class="news-tab-list" role="tablist" aria-label="Impact Events">
 
+                        <!-- Tab 36 -->
+                        <button class="news-tab-item active" role="tab" aria-selected="true" aria-controls="event-tab-36" id="tab-36" data-index="36">
+                            <span class="news-tab-title">SIRAT Global Forum 2027 Official Launch</span>
+                            <span class="news-tab-date"><i class="fas fa-calendar-alt" aria-hidden="true"></i> 19 December 2026</span>
+                        </button>
+
+                        <!-- Tab 35 -->
+                        <button class="news-tab-item" role="tab" aria-selected="false" aria-controls="event-tab-35" id="tab-35" data-index="35">
+                            <span class="news-tab-title">Reaching for the Stars 2026</span>
+                            <span class="news-tab-date"><i class="fas fa-calendar-alt" aria-hidden="true"></i> 12 December 2026</span>
+                        </button>
+
                         <!-- Tab 33 -->
-                        <button class="news-tab-item active" role="tab" aria-selected="true" aria-controls="event-tab-33" id="tab-33" data-index="33">
+                        <button class="news-tab-item" role="tab" aria-selected="false" aria-controls="event-tab-33" id="tab-33" data-index="33">
                             <span class="news-tab-title">The Sisterhood Collective 2026</span>
                             <span class="news-tab-date"><i class="fas fa-calendar-alt" aria-hidden="true"></i> 22 November 2026</span>
                         </button>
@@ -810,6 +822,12 @@
                         <button class="news-tab-item" role="tab" aria-selected="false" aria-controls="event-tab-31" id="tab-31" data-index="31">
                             <span class="news-tab-title">MUKMIN's 2nd EXCO Meeting</span>
                             <span class="news-tab-date"><i class="fas fa-calendar-alt" aria-hidden="true"></i> 17 October 2026</span>
+                        </button>
+
+                        <!-- Tab 34 -->
+                        <button class="news-tab-item" role="tab" aria-selected="false" aria-controls="event-tab-34" id="tab-34" data-index="34">
+                            <span class="news-tab-title">Teh Tarik & Real Talk: Penang Edition</span>
+                            <span class="news-tab-date"><i class="fas fa-calendar-alt" aria-hidden="true"></i> 16 October 2026</span>
                         </button>
 
                         <!-- Tab 30 -->
@@ -998,8 +1016,64 @@
                 <!-- Right Display Area -->
                 <main class="news-content-display">
 
+                    <!-- Detail 36 (SIRAT Global Forum 2027 Official Launch) -->
+                    <article class="news-card-detail active" id="event-tab-36" role="tabpanel" aria-labelledby="tab-36" data-gallery-filter="{{ $newsGallerySlugs[36] ?? '' }}">
+                        <div class="news-detail-image-wrap">
+                            <img src="{{ asset('welfare/img/news/insights/36.jpg') }}" alt="SIRAT Global Forum 2027 Official Launch">
+                        </div>
+                        <div class="news-detail-header">
+                            <div class="news-detail-title-wrap">
+                                <span class="news-detail-accent"></span>
+                                <h4 class="news-detail-title">SIRAT Global Forum 2027 Official Launch</h4>
+                            </div>
+                            <div class="news-detail-meta">
+                                <span><i class="fas fa-calendar-alt" aria-hidden="true"></i> 19 December 2026</span>
+                                <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> ITC Grand Chola, Chennai, India</span>
+                            </div>
+                        </div>
+                        <div class="news-detail-description">
+                            <p>MUKMIN, in collaboration with the United Economic Forum (UEF), successfully launched the 2nd SIRAT Global Forum 2027 (SGF2027) on 19 December 2026 at ITC Grand Chola, Chennai. The ceremony brought together community leaders, business figures and invited guests from Malaysia and India.</p>
+                            <p>The programme opened the road to the Forum, themed உன்னத சமுதாயம் (Inspirational Community), which will be held from 16 to 18 April 2027 at The Arch Galeries, Kuala Lumpur. Guests heard from Datuk Wira Shahul Dawood, President of MUKMIN and Chairman of SGF2027, and Mr Ahmed A.R. Buhari, President of UEF and Joint Chairman. A highlight was the signing and exchange of a Memorandum of Understanding between MUKMIN and UEF to jointly organise the Forum and work together on Entrepreneurship, Education and Nation Building.</p>
+                            <p>The event was made possible by the partnership of UEF, the dedication of Secretariat members and the presence of our special guests, Hon. Datuk Seri M. Saravanan, Member of Parliament for Tapah, and Thiru K. Navaskani, Member of Parliament for Ramanathapuram, who each delivered a special address.</p>
+                            <p>More than a launch, SGF2027 reflects MUKMIN's commitment under #IMTF2030 to connecting the diaspora, creating opportunity across borders and building a legacy that serves generations.</p>
+                        </div>
+                        <div class="news-detail-cta-wrap">
+                            <button class="news-detail-cta scroll-to-gallery">
+                                View Gallery <i class="fas fa-images" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Detail 35 (Reaching for the Stars) -->
+                    <article class="news-card-detail" id="event-tab-35" role="tabpanel" aria-labelledby="tab-35" data-gallery-filter="{{ $newsGallerySlugs[35] ?? '' }}">
+                        <div class="news-detail-image-wrap">
+                            <img src="{{ asset('welfare/img/news/insights/35.jpg') }}" alt="Reaching for the Stars 2026">
+                        </div>
+                        <div class="news-detail-header">
+                            <div class="news-detail-title-wrap">
+                                <span class="news-detail-accent"></span>
+                                <h4 class="news-detail-title">Reaching for the Stars 2026</h4>
+                            </div>
+                            <div class="news-detail-meta">
+                                <span><i class="fas fa-calendar-alt" aria-hidden="true"></i> 12 December 2026</span>
+                                <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Microsoft Malaysia, Level 18, Menara Shell, Kuala Lumpur</span>
+                            </div>
+                        </div>
+                        <div class="news-detail-description">
+                            <p>MUKMIN and FIKRAH, in collaboration with Microsoft, successfully hosted Reaching for the Stars 2026 on 12 December 2026 at Microsoft Malaysia, Kuala Lumpur. The career guidance morning brought together children aged 10 to 12 and their parents.</p>
+                            <p>The programme invited young participants to explore their interests, dream boldly and start shaping their future paths. Through three interactive activities, the Star Quest Game, My Dream & Vision and My Goals for 2027, children found out what they enjoy and set their own goals for the coming year. Parents learned alongside them how to guide and support those goals at home.</p>
+                            <p>The event was made possible by the support of Microsoft Malaysia as host, the dedication of Secretariat members and the generosity of our supporting sponsors, Nasi Kandar Mamak Cafe and Tea Kadai.</p>
+                            <p>More than an event, Reaching for the Stars reflects MUKMIN and FIKRAH's commitment under #IMTF2030 to nurturing the next generation, empowering families and helping young minds believe that their dreams are within reach.</p>
+                        </div>
+                        <div class="news-detail-cta-wrap">
+                            <button class="news-detail-cta scroll-to-gallery">
+                                View Gallery <i class="fas fa-images" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </article>
+
                     <!-- Detail 33 (Sisterhood Collective) -->
-                    <article class="news-card-detail active" id="event-tab-33" role="tabpanel" aria-labelledby="tab-33" data-gallery-filter="{{ $newsGallerySlugs[33] ?? '' }}">
+                    <article class="news-card-detail" id="event-tab-33" role="tabpanel" aria-labelledby="tab-33" data-gallery-filter="{{ $newsGallerySlugs[33] ?? '' }}">
                         <div class="news-detail-image-wrap">
                             <img src="{{ asset('welfare/img/news/insights/33.jpg') }}" alt="The Sisterhood Collective 2026">
                         </div>
@@ -1074,6 +1148,34 @@
                             <p>The meeting provided a platform for the EXCO to deliberate on key organisational developments, assess the progress of ongoing initiatives and align efforts across the organisation's various portfolios and Impact Areas. Discussions also centred on strengthening operational effectiveness, enhancing leadership accountability, expanding strategic partnerships and ensuring the effective delivery of programmes benefiting the Indian Muslim community.</p>
                             <p>As MUKMIN continues to expand its national presence and institutional capabilities, the meeting reinforced the importance of collective leadership, structured governance and coordinated execution in translating its vision into tangible community outcomes.</p>
                             <p>The session concluded with a renewed commitment from EXCO members to work collaboratively in advancing MUKMIN's mission, strengthening its organisational foundations and driving sustainable progress for the community it represents.</p>
+                        </div>
+                        <div class="news-detail-cta-wrap">
+                            <button class="news-detail-cta scroll-to-gallery">
+                                View Gallery <i class="fas fa-images" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Detail 34 (Teh Tarik Penang) -->
+                    <article class="news-card-detail" id="event-tab-34" role="tabpanel" aria-labelledby="tab-34" data-gallery-filter="{{ $newsGallerySlugs[34] ?? '' }}">
+                        <div class="news-detail-image-wrap">
+                            <img src="{{ asset('welfare/img/news/insights/34.jpg') }}" alt="Teh Tarik & Real Talk: Penang Edition">
+                        </div>
+                        <div class="news-detail-header">
+                            <div class="news-detail-title-wrap">
+                                <span class="news-detail-accent"></span>
+                                <h4 class="news-detail-title">Teh Tarik & Real Talk: Penang Edition</h4>
+                            </div>
+                            <div class="news-detail-meta">
+                                <span><i class="fas fa-calendar-alt" aria-hidden="true"></i> 16 October 2026</span>
+                                <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Nasi Kandar Makbul, Georgetown, Penang</span>
+                            </div>
+                        </div>
+                        <div class="news-detail-description">
+                            <p>MUKMIN hosted Teh Tarik & Real Talk: Penang Edition on 16 October 2026 at Nasi Kandar Makbul, Georgetown, featuring MUKMIN President Datuk Wira Shahul Dawood.</p>
+                            <p>Designed as an informal platform for open conversation, the session brought young people together to exchange ideas, raise questions and share their perspectives on the future of the community.</p>
+                            <p>The initiative reflects MUKMIN's commitment to creating meaningful opportunities for youth engagement, recognising that the next generation should have an active voice in shaping the community's future.</p>
+                            <p>Through conversations like these, MUKMIN continues to strengthen connections between today's leaders and tomorrow's changemakers.</p>
                         </div>
                         <div class="news-detail-cta-wrap">
                             <button class="news-detail-cta scroll-to-gallery">

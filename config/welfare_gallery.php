@@ -67,5 +67,8 @@ return [
         31 => "MUKMIN's 2nd EXCO Meeting",
         32 => 'MUKMIN x DTC AI for Business',
         33 => 'The Sisterhood Collective 2026',
+        34 => 'Teh Tarik & Real Talk Penang Edition',
+        35 => 'Reaching for the Stars 2026',
+        36 => 'SIRAT Global Forum 2027 Official Launch',
     ],
 ];
