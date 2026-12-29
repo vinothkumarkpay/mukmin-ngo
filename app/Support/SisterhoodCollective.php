@@ -35,8 +35,8 @@ class SisterhoodCollective
 
     public const CERTIFICATE_EMAIL_SUBJECT = 'Thank you, sisters! 🌸 The Sisterhood Collective 2026';
 
-    // Temporary live-test override. Set back to null to email each participant.
-    public const CERTIFICATE_EMAIL_TEST_RECIPIENT = 'vinod.m2s@gmail.com';
+    // Set to an address only for a temporary send override. Leave null to email each participant.
+    public const CERTIFICATE_EMAIL_TEST_RECIPIENT = null;
 
     public static function certificateEmailRecipient(string $participantEmail): string
     {

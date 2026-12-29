@@ -567,7 +567,7 @@ class SisterhoodRegistrationTest extends TestCase
         Mail::assertSent(SisterhoodCertificateMail::class, function (SisterhoodCertificateMail $mail) {
             $mail->build();
 
-            return $mail->hasTo(SisterhoodCollective::certificateEmailRecipient('sister@example.com'))
+            return $mail->hasTo('sister@example.com')
                 && $mail->subject === 'Thank you, sisters! 🌸 The Sisterhood Collective 2026'
                 && collect($mail->attachments)->contains(function ($attachment) {
                     return ($attachment['options']['as'] ?? '') === SisterhoodCollective::CERTIFICATE_FILENAME;
