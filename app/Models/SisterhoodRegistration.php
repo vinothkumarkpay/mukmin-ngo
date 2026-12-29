@@ -62,6 +62,7 @@ class SisterhoodRegistration extends Model
         'payment_attempts' => 'array',
         'paid_at' => 'datetime',
         'attended_at' => 'datetime',
+        'certificate_emailed_at' => 'datetime',
     ];
 
     protected static function booted(): void
@@ -124,6 +125,16 @@ class SisterhoodRegistration extends Model
     public function isPresent(): bool
     {
         return $this->attended_at !== null;
+    }
+
+    public function canReceiveCertificateEmail(): bool
+    {
+        return $this->isPaid() && filled($this->email);
+    }
+
+    public function certificateEmailSent(): bool
+    {
+        return $this->certificate_emailed_at !== null;
     }
 
     public function attendanceLabel(): string

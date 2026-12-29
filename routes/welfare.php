@@ -132,6 +132,7 @@ Route::name('welfare.')->group(function () {
         Route::post('/admin/sisterhood/reminder/test', [AdminSisterhoodRegistrationController::class, 'sendReminderTest'])->name('admin.sisterhood.reminder.test');
         Route::post('/admin/sisterhood/reminder/send', [AdminSisterhoodRegistrationController::class, 'sendReminderToPaid'])->name('admin.sisterhood.reminder.send');
         Route::get('/admin/sisterhood/{registration}/qr', [AdminSisterhoodRegistrationController::class, 'qr'])->name('admin.sisterhood.qr');
+        Route::post('/admin/sisterhood/{registration}/certificate-email', [AdminSisterhoodRegistrationController::class, 'sendCertificateEmail'])->name('admin.sisterhood.certificate-email');
         Route::get('/admin/sisterhood/{registration}', [AdminSisterhoodRegistrationController::class, 'show'])->name('admin.sisterhood.show');
         Route::get('/admin/reaching-stars', [AdminReachingStarsController::class, 'index'])->name('admin.reaching-stars.index');
         Route::post('/admin/reaching-stars/settings', [AdminReachingStarsController::class, 'updateSettings'])->name('admin.reaching-stars.settings');

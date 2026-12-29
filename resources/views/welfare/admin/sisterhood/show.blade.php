@@ -32,6 +32,12 @@
                         <a href="{{ route('welfare.admin.sisterhood.index') }}" class="btn-admin btn-admin-secondary">Back to list</a>
                         @if($canManage)
                             <a href="{{ route('welfare.admin.sisterhood.edit', $registration) }}" class="btn-admin btn-admin-primary">Edit</a>
+                            @if($registration->canReceiveCertificateEmail() && !empty($certificateAvailable))
+                                <form method="POST" action="{{ route('welfare.admin.sisterhood.certificate-email', $registration) }}" style="display: inline;" onsubmit="return confirm('Send the thank-you email and certificate of participation for {{ $registration->full_name }} to {{ \App\Support\SisterhoodCollective::certificateEmailRecipient($registration->email) }}?');">
+                                    @csrf
+                                    <button type="submit" class="btn-admin btn-admin-secondary">{{ $registration->certificateEmailSent() ? 'Resend certificate' : 'Email certificate' }}</button>
+                                </form>
+                            @endif
                         @endif
                     </div>
                 </div>
@@ -75,6 +81,7 @@
                             'Paid at' => optional($registration->paid_at)->format('d M Y, h:i A') ?: '—',
                             'Attendance' => $registration->attendanceLabel(),
                             'Attended at' => optional($registration->attended_at)->format('d M Y, h:i A') ?: '—',
+                            'Certificate email' => optional($registration->certificate_emailed_at)->format('d M Y, h:i A') ?: 'Not sent',
                             'Check-in code' => $registration->check_in_code,
                             'Payment method' => $registration->payment_method,
                             'Full name' => $registration->full_name,

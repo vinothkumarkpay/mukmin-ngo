@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Mail\SisterhoodAgendaReminderMail;
+use App\Mail\SisterhoodCertificateMail;
 use App\Mail\SisterhoodRegistrationMail;
 use App\Models\SisterhoodRegistration;
 use App\Models\User;
@@ -521,6 +522,70 @@ class SisterhoodRegistrationTest extends TestCase
 
         $this->get(route('welfare.admin.sisterhood.reminder'))
             ->assertRedirect(route('welfare.admin.login'));
+
+        $registration = $this->makeRegistration('TSC-GUEST-CERT');
+        $this->post(route('welfare.admin.sisterhood.certificate-email', $registration))
+            ->assertRedirect(route('welfare.admin.login'));
+        Mail::assertNothingSent();
+    }
+
+    public function test_admin_can_email_a_paid_participant_the_certificate(): void
+    {
+        $this->assertTrue(SisterhoodCollective::certificateAvailable());
+
+        $paid = $this->makeRegistration('TSC-CERT-PAID');
+        $paid->update([
+            'email' => 'sister@example.com',
+            'payment_status' => 'paid',
+            'status' => SisterhoodRegistration::STATUS_SUCCESS,
+            'paid_at' => now(),
+        ]);
+
+        $pending = $this->makeRegistration('TSC-CERT-PENDING');
+        $pending->update([
+            'email' => 'pending-sister@example.com',
+            'nric_passport' => '900101-01-7777',
+            'payment_status' => 'pending',
+            'status' => SisterhoodRegistration::STATUS_PENDING,
+        ]);
+
+        $this->actingAs(User::factory()->create());
+
+        $this->get(route('welfare.admin.sisterhood.index'))
+            ->assertOk()
+            ->assertSee('Email certificate', false);
+
+        Mail::assertNothingSent();
+
+        $this->post(route('welfare.admin.sisterhood.certificate-email', $pending))
+            ->assertRedirect();
+        Mail::assertNothingSent();
+
+        $this->post(route('welfare.admin.sisterhood.certificate-email', $paid))
+            ->assertRedirect();
+
+        Mail::assertSent(SisterhoodCertificateMail::class, function (SisterhoodCertificateMail $mail) {
+            $mail->build();
+
+            return $mail->hasTo(SisterhoodCollective::certificateEmailRecipient('sister@example.com'))
+                && $mail->subject === 'Thank you, sisters! 🌸 The Sisterhood Collective 2026'
+                && collect($mail->attachments)->contains(function ($attachment) {
+                    return ($attachment['options']['as'] ?? '') === SisterhoodCollective::CERTIFICATE_FILENAME;
+                });
+        });
+        Mail::assertSent(SisterhoodCertificateMail::class, 1);
+
+        $paid->refresh();
+        $this->assertNotNull($paid->certificate_emailed_at);
+
+        $html = view('emails.sisterhood_certificate', [
+            'subject' => SisterhoodCollective::CERTIFICATE_EMAIL_SUBJECT,
+            'registration' => $paid,
+        ])->render();
+        $this->assertStringContainsString('THANK YOU FOR RISING TOGETHER WITH US', $html);
+        $this->assertStringContainsString('2nd SIRAT Global Forum 2027', $html);
+        $this->assertStringContainsString('siratglobalforum.com', $html);
+        $this->assertStringContainsString('She Leads. Generations Rise.', $html);
     }
 
     public function test_admin_can_send_agenda_reminder_test_and_paid_emails(): void

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Controllers\Welfare\Concerns\ChecksAdminAccess;
 use App\Models\SisterhoodRegistration;
 use App\Services\Welfare\SisterhoodAgendaReminderSender;
+use App\Services\Welfare\SisterhoodCertificateMailer;
 use App\Services\Welfare\SisterhoodQrCode;
 use App\Services\Welfare\SisterhoodRegistrationNotifier;
 use App\Support\SisterhoodCollective;
@@ -28,6 +29,7 @@ class AdminSisterhoodRegistrationController extends Controller
         return view('welfare.admin.sisterhood.index', [
             'registrations' => $registrations,
             'canManage' => $this->adminUser()->hasPermission('sisterhood.manage'),
+            'certificateAvailable' => SisterhoodCollective::certificateAvailable(),
             'paidCount' => SisterhoodRegistration::where('status', SisterhoodRegistration::STATUS_SUCCESS)->count(),
             'pendingCount' => SisterhoodRegistration::where('status', SisterhoodRegistration::STATUS_PENDING)->count(),
             'failedCount' => SisterhoodRegistration::where('status', SisterhoodRegistration::STATUS_FAIL)->count(),
@@ -189,7 +191,25 @@ class AdminSisterhoodRegistrationController extends Controller
         return view('welfare.admin.sisterhood.show', [
             'registration' => $registration,
             'canManage' => $this->adminUser()->hasPermission('sisterhood.manage'),
+            'certificateAvailable' => SisterhoodCollective::certificateAvailable(),
         ]);
+    }
+
+    public function sendCertificateEmail(SisterhoodRegistration $registration, SisterhoodCertificateMailer $mailer)
+    {
+        $this->authorizePermission('sisterhood.manage');
+
+        try {
+            $mailer->send($registration);
+        } catch (\Throwable $e) {
+            return redirect()
+                ->back()
+                ->with('error', 'Certificate email failed: ' . $e->getMessage());
+        }
+
+        return redirect()
+            ->back()
+            ->with('success', 'Thank-you email with certificate sent to ' . SisterhoodCollective::certificateEmailRecipient((string) $registration->email) . '.');
     }
 
     public function edit(SisterhoodRegistration $registration)

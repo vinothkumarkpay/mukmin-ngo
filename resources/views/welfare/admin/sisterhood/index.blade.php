@@ -13,6 +13,23 @@
         @include('welfare.admin.partials.admin-top-nav', ['pageTitle' => 'Sisterhood Collective'])
 
         <div class="content-body">
+            @if(session('success'))
+                <div class="alert-admin alert-admin-success">
+                    <i class="fas fa-check-circle"></i> {{ session('success') }}
+                </div>
+            @endif
+            @if(session('error'))
+                <div class="alert-admin alert-admin-error">
+                    <i class="fas fa-exclamation-circle"></i> {{ session('error') }}
+                </div>
+            @endif
+            @if($canManage && empty($certificateAvailable))
+                <div class="alert-admin alert-admin-error">
+                    <i class="fas fa-exclamation-circle"></i>
+                    Certificate image not found at <code>public/welfare/docs/sisterhood-certificate-of-participation.png</code>. Upload it before sending.
+                </div>
+            @endif
+
             <div class="stats-grid" style="margin-bottom: 20px;">
                 <div class="stat-card">
                     <div class="stat-card-main">
@@ -204,6 +221,12 @@
                                             <a href="{{ route('welfare.admin.sisterhood.show', $item) }}" class="btn-admin btn-admin-secondary">View</a>
                                             @if($canManage)
                                                 <a href="{{ route('welfare.admin.sisterhood.edit', $item) }}" class="btn-admin btn-admin-primary">Edit</a>
+                                                @if($item->canReceiveCertificateEmail() && !empty($certificateAvailable))
+                                                    <form method="POST" action="{{ route('welfare.admin.sisterhood.certificate-email', $item) }}" style="display: inline;" onsubmit="return confirm('Send the thank-you email and certificate of participation for {{ $item->full_name }} to {{ \App\Support\SisterhoodCollective::certificateEmailRecipient($item->email) }}?');">
+                                                        @csrf
+                                                        <button type="submit" class="btn-admin btn-admin-secondary">{{ $item->certificateEmailSent() ? 'Resend certificate' : 'Email certificate' }}</button>
+                                                    </form>
+                                                @endif
                                             @endif
                                         </td>
                                     </tr>

@@ -29,6 +29,22 @@ class SisterhoodCollective
 
     public const AGENDA_PDF_FILENAME = 'The Sisterhood - Agenda.pdf';
 
+    public const CERTIFICATE_RELATIVE = 'welfare/docs/sisterhood-certificate-of-participation.png';
+
+    public const CERTIFICATE_FILENAME = 'The Sisterhood Collective 2026 - Certificate of Participation.png';
+
+    public const CERTIFICATE_EMAIL_SUBJECT = 'Thank you, sisters! 🌸 The Sisterhood Collective 2026';
+
+    // Temporary live-test override. Set back to null to email each participant.
+    public const CERTIFICATE_EMAIL_TEST_RECIPIENT = 'vinod.m2s@gmail.com';
+
+    public static function certificateEmailRecipient(string $participantEmail): string
+    {
+        $override = trim((string) self::CERTIFICATE_EMAIL_TEST_RECIPIENT);
+
+        return $override !== '' ? $override : trim($participantEmail);
+    }
+
     public const PROFESSION_OTHER = 'Other (Please Specify)';
 
     public const EDUCATION_OTHER = 'Other';
@@ -43,6 +59,16 @@ class SisterhoodCollective
     public static function agendaPdfAvailable(): bool
     {
         return is_file(self::agendaPdfPath());
+    }
+
+    public static function certificatePath(): string
+    {
+        return public_path(self::CERTIFICATE_RELATIVE);
+    }
+
+    public static function certificateAvailable(): bool
+    {
+        return is_file(self::certificatePath());
     }
 
     public static function paidRecipientsQuery()
